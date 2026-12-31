@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content"><meta name="description" content="A quiet typewriter for research notes. Write equations, cite papers and export drafts. Saved in your browser."><link rel="icon" href="icon.svg"><link rel="canonical" href="https://samarth777.github.io/margin/">
+<meta property="og:url" content="https://samarth777.github.io/margin/">
+<meta property="og:type" content="website">
+<meta name="twitter:image" content="https://samarth777.github.io/margin/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Margin — A typewriter for researchers">
+<meta property="og:description" content="Write in Markdown, preview LaTeX, cite from BibTeX and keep a notebook in your browser.">
+<meta property="og:image" content="https://samarth777.github.io/margin/cover.jpg">
+<meta property="og:image:alt" content="Margin, a typewriter for researchers, over a sunlit mountain ridge.">
+<title>Margin · Research desk</title>
+<link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="style.css">
+<script defer src="marked.umd.js"></script><script defer src="purify.min.js"></script><script defer src="katex.min.js"></script><script defer src="bibtexParse.js"></script><script defer src="examples.js"></script><script defer src="app.js"></script><script defer src="studio.js"></script><link rel="stylesheet" href="desk.css"></head>
+<body><div id="scene"></div>
+<header><div class="brand"><svg viewBox="0 0 36 32" style="width:34px;height:32px"><path d="M2 24 12 7l4 6L22 3l13 21ZM6 24l6-11 2 3m-5 8 13-21m-9 21 9-15 9 15m-14 0 5-9 5 9M2 28h33"/><circle cx="5" cy="6" r="2.5" fill="currentColor"/></svg>Margin</div>
+<nav><button id="notes" data-icon="book">Notebook</button><button id="new" class="green" data-icon="plus">New note</button></nav></header>
+<div id="viewport"><main id="paper"><canvas id="sprig" width="500" height="440"></canvas>
+<section><div class="dateline"><div id="date"></div><button id="addTitle">Add title</button></div><input id="heading" placeholder="Untitled note" aria-label="Note title" maxlength="150">
+<textarea id="body" spellcheck="false" aria-label="Write your note" placeholder="Start writing…" autofocus></textarea><div id="mirror"></div><article hidden></article>
+</section></main></div>
+<div id="rail"><div id="guide"><b></b><em aria-hidden="true"></em></div></div>
+<footer><button id="samples" title="Examples and templates">Examples</button><div class="tools"><button id="math" aria-label="Equation" title="Equation (⌘ E)">∑</button><button id="cite" data-icon="quote" title="Cite a paper (⌘ K)"></button><button id="code" data-icon="code" title="Code block"></button><i></i><button id="preview" data-icon="eye" title="Preview (⌘ Enter)"></button><button id="export" data-icon="save" title="Export note"></button></div>
+<div class="tools"><button id="settings" title="Desk settings" data-icon="settings"></button><button id="sound" title="Typing sounds" data-icon="sound"></button><i></i><button id="timer" title="Start timer" data-icon="timer"></button><button id="time" title="Timer duration">25:00</button></div></footer>
+<dialog><button id="close" title="Close" data-icon="close"></button><div id="panel"></div></dialog><div id="warning" hidden></div><output hidden></output>
+</body></html>
