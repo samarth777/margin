@@ -22,6 +22,9 @@ function samples(){
  examples.forEach(n=>entry(n.title,n.kind+' · '+words(n)+' words',()=>loadNote({...blank(),title:n.title,body:n.body,refs:n.refs.slice()},true)))
  make('hr','');make('small','Start from a template')
  templates.forEach(([label,body])=>button(label,()=>loadNote({...blank(),body},false,body.indexOf('\n')+2)))
+ const link=make('a','');link.className='published-entry';link.href='reflections-on-2026/';link.target='_blank';link.rel='noopener'
+ make('small','From the blog · Samarth P',link)
+ make('span','Reflections on 2026',link)
 }
 $('samples').onclick=samples
 function notebook(archived=false){
@@ -124,7 +127,7 @@ function settings(){
  ;['Lake','Highlands','Forest'].forEach((label,i)=>{
  let b=button(label,()=>{state.scene=i;style();persist();settings()},row,'scene');b.style.backgroundImage='linear-gradient(transparent,#15190cb0),url('+['lake','mist','forest'][i]+'.jpg)';b.setAttribute('aria-pressed',state.scene===i)})
  for(let [key,label,options] of [['mode','Movement',['Typewriter','Free scroll']],['font','Typeface',['Courier Prime','Newsreader','DM Sans','Plex Mono']],['size','Text size',['Default',16,18,20,22,24]],['paper','Paper',['Parchment','Porcelain','Sage']],['lamp','Lighting',['Daylight','Lamplight']],['spell','Spell check',['Off','On']]]){
- let row=make('label',label);row.className='option';let sel=make('select','',row);options.forEach((o,i)=>sel.add(new Option(o,key==='size'&&i?o:i)));sel.value=Number(state[key]||0);sel.onchange=()=>{state[key]=Number(sel.value);style();persist();layout();document.fonts.ready.then(layout)}
+ let row=make('label',label);row.className='option';let sel=make('select','',row);options.forEach((o,i)=>sel.add(new Option(o,key==='size'&&i?o:i)));sel.value=Number(state[key]||0);sel.onchange=()=>{state[key]=Number(sel.value);style();inkStyle();persist();layout();document.fonts.ready.then(layout)}
  }
  button('Keyboard shortcuts',shortcuts)
  button(document.body.classList.contains('quiet')?'Leave focus mode':'Focus mode',()=>{document.body.classList.toggle('quiet');modal.close();toast('Esc to leave focus mode')})
@@ -205,3 +208,16 @@ function manuscript(bibliography){
  if(bibliography)download('references.bib',entries.join('\n\n')+'\n')
  else download((current.title||'Note')+'.md','---\nbibliography: references.bib\n---\n\n'+(current.title?'# '+current.title+'\n\n':'')+body)
 }
+
+// Only apply the mask after the image loads, so text stays visible offline.
+const ribbon=new Image()
+function inkStyle(){
+ const enabled=state.font===0&&ribbon.naturalWidth>0&&matchMedia('screen and (forced-colors: none)').matches
+ document.body.classList.toggle('ribbon',enabled)
+ const mask=enabled?'url("ink.png") 0 0 / 384px 384px repeat':'none'
+ edit.style.webkitMask=mask
+ edit.style.mask=mask
+}
+ribbon.onload=inkStyle
+ribbon.src='ink.png'
+matchMedia('screen and (forced-colors: none)').addEventListener('change',inkStyle)

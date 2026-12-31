@@ -99,3 +99,10 @@ article .katex-display::-webkit-scrollbar{height:0;width:0}
 }
 @media(max-width:420px){.tools{gap:1px}.tools i{margin:0 4px}.tools button{width:35px}footer #samples{margin:0}.reading #preview{font-size:14px}}
 @media(max-height:550px) and (max-width:560px){footer .tools{gap:0}footer .tools button{min-width:27px;width:28px}footer .tools svg{width:18px}footer #time{font-size:12px}footer{justify-content:space-evenly}}
+/* Slight variations in ribbon pressure, independent of font metrics. */
+@media screen and (forced-colors:none) {
+  .ribbon #body {color:#302a24;-webkit-text-stroke:.34px}
+}
+.published-entry{display:block;margin-top:18px;border-top:1px solid #514b352b;padding:16px 0 2px;text-decoration:none}
+.published-entry span{display:block;font:24px News,Georgia;margin-top:8px}
+.published-entry:hover span{text-decoration:underline;text-underline-offset:4px}

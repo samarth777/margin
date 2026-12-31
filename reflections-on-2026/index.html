@@ -21,6 +21,7 @@ address{font:16px Prime,monospace;color:#605d50;padding-bottom:32px;border-botto
 p{margin:0 0 1.45em}a{color:#385843;text-underline-offset:4px}footer{border-top:1px solid #635e4c44;padding-top:26px;font-size:16px;display:flex;justify-content:space-between}
 @media(max-width:620px){body{font-size:17px;line-height:1.6}article{padding:44px 6vw;margin:6vh auto}address,footer{font-size:14px}nav{padding-top:13px}}
 @media print{nav,footer,body:before{display:none}body{background:white}article{box-shadow:none;width:auto;background:white;margin:0;padding:0}}
+@media screen and (forced-colors:none){.ink article p{color:#302a24;-webkit-text-stroke:.22px;-webkit-mask:url(../ink.png) 0 0 / 384px 384px repeat;mask:url(../ink.png) 0 0 / 384px 384px repeat}}
 </style></head><body><nav><a href="../"><svg viewBox="0 0 36 32" style="width:34px;height:32px"><path d="M2 24 12 7l4 6L22 3l13 21ZM6 24l6-11 2 3m-5 8 13-21m-9 21 9-15 9 15m-14 0 5-9 5 9M2 28h33"/><circle cx="5" cy="6" r="2.5" fill="currentColor"/></svg>Margin</a><button onclick="navigator.clipboard.writeText(location.href).then(()=>this.textContent='Link copied').catch(()=>prompt('Copy link',location.href))">Copy link</button></nav>
 <article><h1>Reflections on 2026</h1><address><a href="https://samarth777.github.io/">Samarth P</a> &nbsp;·&nbsp; <time datetime="2027-01-01">01 Jan 2027</time> &nbsp;·&nbsp; 6 min read</address>
 <p>Today was an amazing day. I met my friends and celebrated New Year’s Eve with my family until a little while ago. It’s 1:50 AM on 1st January 2027 now. As we enter this new year, I wanted to write this to reflect on the past year.</p>
@@ -53,4 +54,4 @@ p{margin:0 0 1.45em}a{color:#385843;text-underline-offset:4px}footer{border-top:
 <p>Hopefully, a year from now, when I sit down to write my reflections on 2027, I'll go back and read this and be just as surprised at how things turned out as I am today.</p>
 <p>Let's see what happens and where 2027 takes us.</p>
 <p>Happy New Year!</p>
-<footer><a href="https://samarth777.github.io/">Samarth P</a><a href="../">Write in Margin</a></footer></article></body></html>
+<footer><a href="https://samarth777.github.io/">Samarth P</a><a href="../">Write in Margin</a></footer></article><script>const ink=new Image();ink.onload=()=>document.documentElement.classList.add('ink');ink.src='../ink.png'</script></body></html>
