@@ -1,7 +1,11 @@
 @font-face{font-family:Courier;src:url(fonts/courier-prime-latin-400-normal.woff2)}
 @font-face{font-family:Courier;src:url(fonts/courier-prime-latin-700-normal.woff2);font-weight:700}
 body{--size:21px;--top:clamp(96px,21dvh,225px);--line:64dvh;--width:81.5vw;--ink:#302f28}
-#scene{filter:saturate(.75) sepia(.09) brightness(1.04);transition:filter .5s}
+/* Keep the scene crop independent of mobile toolbar and keyboard movement. */
+#scene{
+  bottom:auto;height:100vh;height:100lvh;transform:translateZ(0);
+  filter:saturate(.75) sepia(.09) brightness(1.04);transition:filter .5s
+}
 #scene:after{opacity:.75}
 main{margin:0 0 0 auto;box-shadow:0 0 3px #30251452,0 -3px 18px #211b1161}
 main:before{opacity:.87}
@@ -72,6 +76,14 @@ article blockquote{margin:14px 0;border-left:2px solid #847457;padding-left:18px
 article pre{border-radius:5px;padding:18px}
 article p{margin:16px 0}
 article .katex{font-size:1.09em}
+/* Scroll the preview within the available space without moving its origin. */
+@media screen {
+  .reading #viewport{padding-top:clamp(96px,21vh,225px);padding-top:clamp(96px,21svh,225px)}
+  .reading #paper{min-height:100vh;min-height:100lvh}
+}
+@media screen and (max-width:740px), screen and (pointer:coarse) {
+  .reading #viewport{padding-top:14vh;padding-top:14svh}
+}
 .reading #readTitle{font-size:40px}
 .reading #sprig{width:13%;top:9px;right:3%}
 .reading section{padding-top:85px}
@@ -90,7 +102,7 @@ article .katex-display{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;pa
 article .katex-display::-webkit-scrollbar{height:0;width:0}
 .reading footer{box-shadow:0 -12px 18px var(--paper)}
 .reading .tools:first-child i{display:none}
-@media(max-width:600px){.reading section{padding-bottom:24dvh}.reading article .katex-display{font-size:.9em}#warning{top:54px}#panel{font-size:16px}}
+@media(max-width:600px){.reading section{padding-bottom:24vh;padding-bottom:24svh}.reading article .katex-display{font-size:.9em}#warning{top:54px}#panel{font-size:16px}}
 @media print{.reading main,.reading article,.reading .tablewrap{overflow:visible}}
 @media (pointer:coarse){
   .quiet footer,.quiet header{opacity:.15}
